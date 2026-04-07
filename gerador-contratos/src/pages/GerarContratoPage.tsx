@@ -52,12 +52,12 @@ export function GerarContratoPage() {
   if (generated) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <Card className="text-center max-w-md w-full py-12">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/15 flex items-center justify-center mx-auto mb-6">
-            <CheckCircle size={32} className="text-emerald-400" />
+        <Card className="text-center max-w-md w-full py-14 animate-scale-in">
+          <div className="w-16 h-16 rounded-full bg-[var(--success-dim)] flex items-center justify-center mx-auto mb-6">
+            <CheckCircle size={30} className="text-[var(--success)]" />
           </div>
-          <h2 className="text-xl font-bold mb-2">Contrato Gerado!</h2>
-          <p className="text-[#8B8DA3] text-sm mb-6">
+          <h2 className="text-2xl font-display text-[var(--text-primary)] mb-2">Contrato Gerado!</h2>
+          <p className="text-[var(--text-secondary)] text-sm mb-8">
             O download do contrato foi iniciado automaticamente.
           </p>
           <div className="flex gap-3 justify-center">
@@ -78,9 +78,11 @@ export function GerarContratoPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold">Gerar Novo Contrato</h1>
-        <p className="text-sm text-[#8B8DA3] mt-1">
+      <div className="mb-10">
+        <h1 className="text-4xl font-display text-[var(--text-primary)] mb-2">
+          Gerar Contrato
+        </h1>
+        <p className="text-[var(--text-secondary)] text-base">
           Selecione um modelo e descreva as informacoes para preenchimento
         </p>
       </div>
@@ -91,7 +93,7 @@ export function GerarContratoPage() {
           <Card>
             {/* Template selector */}
             <div className="mb-6">
-              <label className="block text-sm font-medium text-[#8B8DA3] mb-1.5">
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
                 Modelo de contrato
               </label>
               <select
@@ -100,7 +102,7 @@ export function GerarContratoPage() {
                   setSelectedTemplateId(e.target.value);
                   setGenerated(false);
                 }}
-                className="w-full bg-[#0D0F1A] border border-[#2A2D4A] rounded-xl px-4 py-2.5 text-sm text-[#E8E8F0] focus:border-[#7C5CFC] focus:ring-1 focus:ring-[#7C5CFC] outline-none transition-all"
+                className="w-full bg-[var(--bg-base)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text-primary)] outline-none transition-all"
               >
                 <option value="">Selecione um modelo...</option>
                 {templates.map((t) => (
@@ -119,10 +121,10 @@ export function GerarContratoPage() {
 
             {/* Detected placeholders */}
             {selectedTemplate && (
-              <div className="mb-6 p-4 bg-[#0D0F1A] rounded-xl border border-[#2A2D4A]">
+              <div className="mb-6 p-4 bg-[var(--bg-base)] rounded-xl border border-[var(--border)] animate-fade-in">
                 <div className="flex items-center gap-2 mb-3">
                   <Badge categoria={selectedTemplate.categoria} />
-                  <span className="text-xs text-[#8B8DA3]">
+                  <span className="text-xs text-[var(--text-secondary)]">
                     {selectedTemplate.placeholders.length} campos no modelo
                   </span>
                 </div>
@@ -130,7 +132,7 @@ export function GerarContratoPage() {
                   {selectedTemplate.placeholders.map((p) => (
                     <span
                       key={p}
-                      className="text-xs bg-[#161830] text-[#8B8DA3] px-2 py-1 rounded border border-[#2A2D4A]"
+                      className="text-xs bg-[var(--bg-surface)] text-[var(--text-secondary)] px-2.5 py-1 rounded border border-[var(--border)]"
                     >
                       {'{' + p + '}'}
                     </span>
@@ -141,15 +143,15 @@ export function GerarContratoPage() {
 
             {/* Free text input */}
             <div className="mb-6">
-              <label className="block text-sm font-medium text-[#8B8DA3] mb-1.5">
+              <label className="block text-sm font-medium text-[var(--text-secondary)] mb-2">
                 Descreva as informacoes do contrato
               </label>
               <textarea
                 value={rawText}
                 onChange={(e) => setRawText(e.target.value)}
-                placeholder={`Exemplo:\nContratada: Tech Solutions LTDA\nCNPJ: 12.345.678/0001-99\nValor total: R$ 50.000,00\nValor mensal: R$ 5.000,00\nPrazo: 12 meses\nInicio: 01/05/2026\nObjeto: Desenvolvimento de sistema web\nAnexo I: Escopo detalhado dos servicos a serem prestados incluindo desenvolvimento, testes e deploy...`}
+                placeholder={`Exemplo:\nContratada: Tech Solutions LTDA\nCNPJ: 12.345.678/0001-99\nValor total: R$ 50.000,00\nValor mensal: R$ 5.000,00\nPrazo: 12 meses\nInicio: 01/05/2026\nObjeto: Desenvolvimento de sistema web\nAnexo I: Escopo detalhado dos servicos...`}
                 rows={10}
-                className="w-full bg-[#0D0F1A] border border-[#2A2D4A] rounded-xl px-4 py-3 text-sm text-[#E8E8F0] placeholder-[#8B8DA3]/40 focus:border-[#7C5CFC] focus:ring-1 focus:ring-[#7C5CFC] outline-none transition-all resize-y font-mono"
+                className="w-full bg-[var(--bg-base)] border border-[var(--border)] rounded-xl px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition-all resize-y font-mono"
               />
             </div>
 
@@ -168,44 +170,47 @@ export function GerarContratoPage() {
 
         {/* Preview */}
         <div className="lg:col-span-2">
-          <Card className="sticky top-8">
-            <div className="flex items-center gap-2 mb-4">
-              <FilePlus size={18} className="text-[#7C5CFC]" />
-              <h3 className="font-semibold">Preview dos Dados</h3>
+          <Card className="sticky top-24">
+            <div className="flex items-center gap-2 mb-5">
+              <FilePlus size={17} className="text-[var(--accent)]" />
+              <h3 className="font-display text-lg text-[var(--text-primary)]">Preview dos Dados</h3>
             </div>
 
             {detectedFields.length === 0 ? (
-              <div className="text-center py-8">
-                <p className="text-sm text-[#8B8DA3]">
+              <div className="text-center py-10">
+                <div className="w-12 h-12 rounded-xl bg-[var(--accent-dim)] flex items-center justify-center mx-auto mb-3">
+                  <FilePlus size={20} className="text-[var(--accent)]" />
+                </div>
+                <p className="text-sm text-[var(--text-secondary)]">
                   {!selectedTemplateId
                     ? 'Selecione um modelo para ver os campos'
                     : 'Comece a digitar para ver o preview'}
                 </p>
               </div>
             ) : (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2.5">
                 {detectedFields.map((field) => (
                   <div
                     key={field.key}
-                    className={`p-3 rounded-lg border ${
+                    className={`p-3 rounded-lg border transition-all duration-300 ${
                       field.detected
-                        ? 'bg-emerald-500/5 border-emerald-500/20'
-                        : 'bg-[#0D0F1A] border-[#2A2D4A]'
+                        ? 'bg-[var(--success-dim)] border-[var(--success)]/15'
+                        : 'bg-[var(--bg-base)] border-[var(--border)]'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1">
                       {field.detected ? (
-                        <CheckCircle size={14} className="text-emerald-400" />
+                        <CheckCircle size={13} className="text-[var(--success)]" />
                       ) : (
-                        <AlertCircle size={14} className="text-amber-400" />
+                        <AlertCircle size={13} className="text-amber-400" />
                       )}
-                      <span className="text-xs font-medium text-[#8B8DA3]">
+                      <span className="text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                         {field.label}
                       </span>
                     </div>
                     <p
                       className={`text-sm ${
-                        field.detected ? 'text-[#E8E8F0]' : 'text-amber-400/70 italic'
+                        field.detected ? 'text-[var(--text-primary)]' : 'text-amber-400/60 italic'
                       }`}
                     >
                       {field.detected ? field.value : '[A DEFINIR]'}

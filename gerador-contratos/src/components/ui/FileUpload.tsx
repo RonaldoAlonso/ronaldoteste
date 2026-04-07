@@ -53,12 +53,12 @@ export function FileUpload({
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 ${
+      className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-300 ${
         isDragging
-          ? 'border-[#7C5CFC] bg-[#7C5CFC]/10'
+          ? 'border-[var(--accent)] bg-[var(--accent-dim)]'
           : selectedFile
-          ? 'border-emerald-500/50 bg-emerald-500/5'
-          : 'border-[#2A2D4A] hover:border-[#7C5CFC]/50 hover:bg-[#1C1F3A]'
+          ? 'border-[var(--success)]/40 bg-[var(--success-dim)]'
+          : 'border-[var(--border)] hover:border-[var(--accent)]/40 hover:bg-[var(--bg-elevated)]'
       }`}
     >
       <input
@@ -70,20 +70,24 @@ export function FileUpload({
       />
       {selectedFile ? (
         <div className="flex flex-col items-center gap-2">
-          <FileText size={32} className="text-emerald-400" />
-          <p className="text-sm text-[#E8E8F0] font-medium">
+          <FileText size={28} className="text-[var(--success)]" />
+          <p className="text-sm text-[var(--text-primary)] font-medium">
             {selectedFile.name}
           </p>
-          <p className="text-xs text-[#8B8DA3]">
+          <p className="text-xs text-[var(--text-secondary)]">
             {(selectedFile.size / 1024).toFixed(1)} KB
           </p>
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-2">
-          <Upload size={32} className="text-[#8B8DA3]" />
-          <p className="text-sm text-[#8B8DA3]">
-            Arraste um arquivo .docx ou clique para selecionar
-          </p>
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-[var(--accent-dim)] flex items-center justify-center">
+            <Upload size={22} className="text-[var(--accent)]" />
+          </div>
+          <div>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Arraste um arquivo .docx ou clique para selecionar
+            </p>
+          </div>
         </div>
       )}
     </div>

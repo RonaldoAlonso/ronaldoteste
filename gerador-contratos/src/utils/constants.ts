@@ -16,11 +16,11 @@ export const CATEGORIES: TemplateCategory[] = [
 ];
 
 export const CATEGORY_COLORS: Record<TemplateCategory, string> = {
-  'Prestacao de Servicos': 'bg-purple-500/20 text-purple-300',
-  'Locacao': 'bg-blue-500/20 text-blue-300',
-  'Fornecimento': 'bg-emerald-500/20 text-emerald-300',
-  'Consultoria': 'bg-amber-500/20 text-amber-300',
-  'Parceria': 'bg-pink-500/20 text-pink-300',
-  'Confidencialidade': 'bg-red-500/20 text-red-300',
-  'Outro': 'bg-gray-500/20 text-gray-300',
+  'Prestacao de Servicos': 'bg-[var(--accent-dim)] text-[var(--accent)]',
+  'Locacao': 'bg-[var(--info-dim)] text-[var(--info)]',
+  'Fornecimento': 'bg-[var(--success-dim)] text-[var(--success)]',
+  'Consultoria': 'bg-amber-800/20 text-amber-400',
+  'Parceria': 'bg-rose-800/20 text-rose-400',
+  'Confidencialidade': 'bg-[var(--error-dim)] text-[var(--error)]',
+  'Outro': 'bg-neutral-800/30 text-neutral-400',
 };

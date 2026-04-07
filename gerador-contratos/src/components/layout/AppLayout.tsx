@@ -16,9 +16,11 @@ export function AppLayout() {
 
   return (
     <ToastContext.Provider value={showToast}>
-      <div className="min-h-screen bg-[#0D0F1A] text-[#E8E8F0]">
+      <div className="min-h-screen bg-[var(--bg-base)] text-[var(--text-primary)]">
+        {/* Subtle radial glow at top */}
+        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[var(--accent)]/[0.03] rounded-full blur-[120px] pointer-events-none" />
         <Navbar />
-        <main className="max-w-7xl mx-auto px-6 py-8">
+        <main className="max-w-7xl mx-auto px-6 py-10 relative">
           <Outlet />
         </main>
         <ToastContainer toasts={toasts} onDismiss={dismissToast} />

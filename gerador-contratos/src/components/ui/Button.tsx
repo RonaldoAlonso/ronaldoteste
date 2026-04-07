@@ -7,13 +7,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants = {
   primary:
-    'bg-[#7C5CFC] hover:bg-[#9B7EFD] text-white shadow-lg shadow-[#7C5CFC]/20',
+    'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[#0A0908] font-semibold shadow-lg shadow-[var(--accent)]/10',
   secondary:
-    'bg-[#1C1F3A] hover:bg-[#252849] text-[#E8E8F0] border border-[#2A2D4A]',
+    'bg-[var(--bg-elevated)] hover:bg-[var(--border)] text-[var(--text-primary)] border border-[var(--border)]',
   danger:
-    'bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20',
+    'bg-[var(--error-dim)] hover:bg-[var(--error)]/20 text-[var(--error)] border border-[var(--error)]/20',
   ghost:
-    'bg-transparent hover:bg-[#1C1F3A] text-[#8B8DA3] hover:text-[#E8E8F0]',
+    'bg-transparent hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
 };
 
 export function Button({
@@ -24,7 +24,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant]} ${className}`}
+      className={`px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

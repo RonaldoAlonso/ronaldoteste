@@ -9,18 +9,18 @@ const links = [
 
 export function Navbar() {
   return (
-    <nav className="bg-[#161830] border-b border-[#2A2D4A]">
+    <nav className="border-b border-[var(--border)] bg-[var(--bg-surface)]/80 backdrop-blur-xl sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#7C5CFC] rounded-lg flex items-center justify-center">
-            <FileText size={18} className="text-white" />
+          <div className="w-9 h-9 bg-[var(--accent)] rounded-lg flex items-center justify-center shadow-md shadow-[var(--accent)]/10">
+            <FileText size={17} className="text-[#0A0908]" />
           </div>
-          <span className="text-lg font-bold text-[#E8E8F0]">
+          <span className="text-lg font-display text-[var(--text-primary)] tracking-wide">
             ContractGen
           </span>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#0D0F1A] rounded-xl p-1">
+        <div className="flex items-center gap-0.5 bg-[var(--bg-base)] rounded-xl p-1 border border-[var(--border)]">
           {links.map((link) => (
             <NavLink
               key={link.to}
@@ -29,19 +29,19 @@ export function Navbar() {
               className={({ isActive }) =>
                 `flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-[#7C5CFC] text-white shadow-lg shadow-[#7C5CFC]/20'
-                    : 'text-[#8B8DA3] hover:text-[#E8E8F0] hover:bg-[#1C1F3A]'
+                    ? 'bg-[var(--accent)] text-[#0A0908] shadow-sm'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                 }`
               }
             >
-              <link.icon size={16} />
+              <link.icon size={15} />
               {link.label}
             </NavLink>
           ))}
         </div>
 
-        <div className="w-8 h-8 rounded-full bg-[#7C5CFC]/20 flex items-center justify-center">
-          <span className="text-xs font-bold text-[#7C5CFC]">U</span>
+        <div className="w-9 h-9 rounded-full bg-[var(--accent-dim)] border border-[var(--accent)]/20 flex items-center justify-center">
+          <span className="text-xs font-bold text-[var(--accent)]">U</span>
         </div>
       </div>
     </nav>

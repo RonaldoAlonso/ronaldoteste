@@ -12,19 +12,19 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center animate-fade-in">
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative bg-[#161830] border border-[#2A2D4A] rounded-2xl p-6 w-full max-w-lg mx-4 shadow-2xl">
+      <div className="relative bg-[var(--bg-surface)] border border-[var(--border)] rounded-2xl p-6 w-full max-w-lg mx-4 shadow-2xl animate-scale-in">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-[#E8E8F0]">{title}</h2>
+          <h2 className="text-xl font-display text-[var(--text-primary)]">{title}</h2>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-[#1C1F3A] text-[#8B8DA3] hover:text-[#E8E8F0] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg hover:bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
         {children}

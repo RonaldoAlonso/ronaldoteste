@@ -7,15 +7,15 @@ interface ToastContainerProps {
 }
 
 const icons = {
-  success: <CheckCircle size={18} className="text-emerald-400" />,
-  error: <XCircle size={18} className="text-red-400" />,
-  info: <Info size={18} className="text-blue-400" />,
+  success: <CheckCircle size={16} className="text-[var(--success)]" />,
+  error: <XCircle size={16} className="text-[var(--error)]" />,
+  info: <Info size={16} className="text-[var(--info)]" />,
 };
 
 const borderColors = {
-  success: 'border-emerald-500/30',
-  error: 'border-red-500/30',
-  info: 'border-blue-500/30',
+  success: 'border-[var(--success)]/20',
+  error: 'border-[var(--error)]/20',
+  info: 'border-[var(--info)]/20',
 };
 
 export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
@@ -26,15 +26,15 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`flex items-center gap-3 bg-[#161830] border ${borderColors[toast.type]} rounded-xl px-4 py-3 shadow-xl min-w-[300px] animate-slide-up`}
+          className={`flex items-center gap-3 bg-[var(--bg-surface)] border ${borderColors[toast.type]} rounded-xl px-4 py-3 shadow-2xl min-w-[300px] animate-slide-up backdrop-blur-md`}
         >
           {icons[toast.type]}
-          <span className="text-sm text-[#E8E8F0] flex-1">
+          <span className="text-sm text-[var(--text-primary)] flex-1">
             {toast.message}
           </span>
           <button
             onClick={() => onDismiss(toast.id)}
-            className="text-[#8B8DA3] hover:text-[#E8E8F0] transition-colors cursor-pointer"
+            className="text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             <X size={14} />
           </button>
